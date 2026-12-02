@@ -89,13 +89,13 @@ a{color:inherit;text-underline-offset:.19em}
 .lab{display:grid;grid-template-columns:1.17fr 1fr;gap:25px;font-size:18px}
 .lab form{display:grid;grid-template-columns:1fr 1fr;gap:10px 15px}
 .lab label{font-weight:790;display:block;font-size:19px}
-.lab textarea{display:block;width:100%;font-size:21px;line-height:1.38;border:1px solid #45695b6e;border-radius:5px;background:#fffcf4;color:#112b21;resize:none;padding:10px 12px;box-shadow:0 0 0 1px #ffffff5e inset}
+.lab textarea{font-weight:540;display:block;width:100%;font-size:21px;line-height:1.38;border:1px solid #45695b6e;border-radius:5px;background:#fffcf4;color:#112b21;resize:none;padding:10px 12px;box-shadow:0 0 0 1px #ffffff5e inset}
 .lab form textarea{height:110px;margin-top:6px}
 .lab-preview{color:#f7f4e8;background:#16362a;padding:17px 20px 15px;border-radius:5px;min-width:0}
 .lab-preview .before{font-size:19px;padding:0 0 12px;margin-bottom:11px;border-bottom:1px solid #abd7c24b}
 .lab-preview strong{color:var(--mint);margin-right:9px}
 .lab-preview label{color:var(--mint);margin-bottom:7px}
-.lab-preview #prompt-output{height:277px;background:#0d251c;color:#f6f6e6;border-color:#81a68d75;font-size:20px}
+.lab-preview #prompt-output{height:307px;background:#0d251c;color:#f6f6e6;border-color:#81a68d75;font-size:20px}
 .lab-actions{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
 .lab-actions button,.link-buttons a{font-size:20px;min-height:48px;padding:8px 15px;border-radius:4px;border:1px solid #bdeca477;background:transparent;color:#e3f3d8;font-weight:700;text-decoration:none}
 .lab-actions #copy-prompt{background:var(--mint);color:var(--ink);border-color:var(--mint)}
@@ -170,3 +170,4 @@ a{color:inherit;text-underline-offset:.19em}
 
 
 .reveal .sample-excerpt{font-size:23px;color:var(--soft);margin-bottom:15px}
+
