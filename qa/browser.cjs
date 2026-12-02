@@ -26,7 +26,8 @@ async function main() {
         page.on('response', response => { if(response.status() >= 400) errors.push(response.url() + ' ' + response.status()); });
         page.on('request', request => { if (/^https?:/.test(request.url())) remote.push(request.url()); });
         const shot = (name) => page.screenshot({path:path.join(evidence, width+'-'+name+'.png')});
-        await page.goto(url);
+        const response = await page.goto(url, { waitUntil:'domcontentloaded' });
+        assert.ok(!response || response.ok(), 'Could not load '+url+' '+response?.status());
         await page.waitForFunction(() => window.deck?.isReady());
         await page.evaluate(() => document.fonts.ready);
         if (width === 1920) {
@@ -96,7 +97,7 @@ async function main() {
         const resource = page.locator('#closing a').first();
         await page.evaluate(() => deck.slide(15));
         await resource.click();
-        await page.waitForURL('**/*.html');
+        await page.waitForURL(url => decodeURI(url.pathname).endsWith('45分钟讲稿.html'));
         assert.match(await page.locator('h1').textContent(), /45 分钟讲稿/);
         assert.deepEqual(errors,[]);
         if (!urlIndex) assert.deepEqual(remote,[]);
@@ -117,6 +118,7 @@ async function main() {
   }
 }
 main().catch(error=>{ console.error(error); process.exitCode=1; });
+
 
 
 
