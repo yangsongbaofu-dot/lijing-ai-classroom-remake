@@ -1,17 +1,15 @@
 {
   "name": "lijing-ai-classroom-remake",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "丽景社区 AI 实战公开课",
   "directories": {
     "doc": "docs"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node qa/browser.cjs"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
   "type": "commonjs",
   "dependencies": {
     "@tsparticles/engine": "3.9.1",

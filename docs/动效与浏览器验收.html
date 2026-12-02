@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>动效与浏览器验收</title><style>body{max-width:1060px;margin:3rem auto;padding:0 1.35rem;background:#f5f3e8;color:#102921;font:18px/1.75 "Microsoft YaHei","PingFang SC",system-ui}h1,h2,h3{line-height:1.3}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #8faa9b;padding:.55rem;text-align:left}a{color:#176248;text-underline-offset:.18em}pre{overflow:auto}code{overflow-wrap:anywhere}nav{border-bottom:1px solid #a3b8ac;margin-bottom:2rem;padding-bottom:.6rem}header{overflow-x:auto}</style><nav aria-label="课件"><a href="../index.html">← 返回课件</a></nav><main><h1>动效与浏览器验收</h1>
+<h2>开场编排</h2>
+<table>
+<thead>
+<tr>
+<th>片段</th>
+<th>时点</th>
+<th>动作与衔接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>粒子队形</td>
+<td>0–3.6 秒</td>
+<td>颗粒从分散状态汇聚为中心与轨道，再扩散，为镜头进入留出空间。</td>
+</tr>
+<tr>
+<td>实拍开场</td>
+<td>第 3.6 秒开始，播放 7.574 秒</td>
+<td>影片与粒子约半秒重叠。电影遮幅与影片同步入场，采用位移、缩放和透明度。</td>
+</tr>
+<tr>
+<td>封面标题</td>
+<td>视频结束</td>
+<td>主标题和说明依次出现。开场可跳过，提前退出会暂停视频、取消动画并回收粒子画布。</td>
+</tr>
+<tr>
+<td>课堂翻页</td>
+<td>鼠标点击</td>
+<td>约 240 毫秒完成页面与标题的轻动效。方向键优先响应，课件重点按课堂节奏逐条展开。</td>
+</tr>
+</tbody>
+</table>
+<p>系统启用减少动态效果后直接进入静态标题。导航、提示词输入框、页内链接和讲师备注保留常规键盘操作。动效审查参考 Emil Kowalski Skills 的 choreography 与 review-animations，实际观察粒子聚拢、视频画面、片名、鼠标翻页和正常跳过。</p>
+<h2>检查项目</h2>
+<ul>
+<li>Edge 实际打开 1920×1080 与 1280×720 的全部 16 页。各尺寸保留 16 张浏览器截图，另保存粒子阶段、视频阶段。</li>
+<li>测试方向键、鼠标点击、章节点选、内容渐显、进度条、全屏、讲稿面板、提示词字段编辑与实时组合、系统剪贴板读取、恢复样例和附件请求。</li>
+<li>从 <code>file://</code> 启动时检查所有初始化资源均为本地，验证断网与操作系统减少动态效果设置。</li>
+<li>离线 ZIP 内包含 <code>qa/browser-results.json</code>、原尺寸截图和两种尺寸缩略总览，可复查浏览器版本和结果。实操工作簿的重算证据见 <a href="实操证据.html">第三部分</a>。</li>
+</ul>
+<p>未覆盖会场的实体投影机、硬件色准及每个候选产品的个人账号访问。互联网入口、地区和套餐以核实日期的官方页面为准。</p></main></html>

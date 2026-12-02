@@ -1,5 +1,5 @@
 @font-face{font-family:Classroom;src:url(fonts/classroom.woff2) format("woff2");font-display:swap;font-weight:300 900}
-:root{--ink:#102921;--cream:#f5f3e8;--night:#0b1916;--forest:#102821;--mint:#bdeca4;--green:#167455;--soft:#c6d5c7;--edge:#ffffff2b;--ease:cubic-bezier(.23,1,.32,1)}
+:root{--ink:#102921;--cream:#f5f3e8;--night:#0b1916;--forest:#102821;--mint:#bdeca4;--green:#167455;--soft:#c6d5c7;--ease:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--night);font-family:Classroom,"Microsoft YaHei",sans-serif;font-synthesis:none;color:var(--cream)}
 button,textarea{font:inherit}
@@ -75,7 +75,7 @@ a{color:inherit;text-underline-offset:.19em}
 .reveal .case-copy h2{font-size:98px;margin:26px 0 32px;text-wrap:initial}
 .case-copy>p:not(.eyebrow){max-width:470px;font-size:31px;line-height:1.5}
 .reveal .case-copy .case-meta{font-size:21px;color:var(--mint);margin-top:43px}
-.reveal .big-quote{padding:30px 0 41px;color:var(--mint);font-size:73px;font-weight:710;letter-spacing:-.058em;line-height:1.31}
+.reveal .big-quote{padding:20px 0 30px;color:var(--mint);font-size:73px;font-weight:710;letter-spacing:-.058em;line-height:1.31}
 .quote-gaps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);padding-top:24px}
 .quote-gaps div{display:grid;gap:8px;font-size:26px}
 .quote-gaps strong{font-size:19px;letter-spacing:.13em;color:var(--accent)}
@@ -90,12 +90,12 @@ a{color:inherit;text-underline-offset:.19em}
 .lab form{display:grid;grid-template-columns:1fr 1fr;gap:10px 15px}
 .lab label{font-weight:790;display:block;font-size:19px}
 .lab textarea{display:block;width:100%;font-size:21px;line-height:1.38;border:1px solid #45695b6e;border-radius:5px;background:#fffcf4;color:#112b21;resize:none;padding:10px 12px;box-shadow:0 0 0 1px #ffffff5e inset}
-.lab form textarea{height:94px;margin-top:6px}
+.lab form textarea{height:110px;margin-top:6px}
 .lab-preview{color:#f7f4e8;background:#16362a;padding:17px 20px 15px;border-radius:5px;min-width:0}
 .lab-preview .before{font-size:19px;padding:0 0 12px;margin-bottom:11px;border-bottom:1px solid #abd7c24b}
 .lab-preview strong{color:var(--mint);margin-right:9px}
 .lab-preview label{color:var(--mint);margin-bottom:7px}
-.lab-preview #prompt-output{height:224px;background:#0d251c;color:#f6f6e6;border-color:#81a68d75;font-size:20px}
+.lab-preview #prompt-output{height:277px;background:#0d251c;color:#f6f6e6;border-color:#81a68d75;font-size:20px}
 .lab-actions{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
 .lab-actions button,.link-buttons a{font-size:20px;min-height:48px;padding:8px 15px;border-radius:4px;border:1px solid #bdeca477;background:transparent;color:#e3f3d8;font-weight:700;text-decoration:none}
 .lab-actions #copy-prompt{background:var(--mint);color:var(--ink);border-color:var(--mint)}
@@ -167,3 +167,6 @@ a{color:inherit;text-underline-offset:.19em}
 
 .case-shot{background-image:url(media/senior-phone.jpg);background-position:65% 46%}
 
+
+
+.reveal .sample-excerpt{font-size:23px;color:var(--soft);margin-bottom:15px}

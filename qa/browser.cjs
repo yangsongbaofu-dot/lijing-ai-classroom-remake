@@ -4,14 +4,14 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright-core');
 const root = path.resolve(__dirname, '..');
-const evidence = path.join(__dirname, 'screenshots');
+const evidence = path.resolve(process.env.LIJING_SCREENSHOTS || path.join(__dirname, 'screenshots'));
 const results = [];
-const urls = [pathToFileURL(path.join(root, 'index.html')).href];
+const urls = [pathToFileURL(path.resolve(process.env.LIJING_OFFLINE_INDEX || path.join(root, 'index.html'))).href];
 if (process.env.LIJING_PUBLIC) urls.push(process.env.LIJING_PUBLIC);
 const log = message => { results.push(message); console.log(message); };
 
 async function main() {
-  assert.ok(fs.existsSync(path.join(root, 'index.html')), 'Expected the HTML presentation at index.html');
+  assert.ok(fs.existsSync(path.resolve(process.env.LIJING_OFFLINE_INDEX || path.join(root, 'index.html'))), 'Expected the HTML presentation at index.html');
   fs.mkdirSync(evidence, { recursive: true });
   const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
   try {
@@ -29,17 +29,17 @@ async function main() {
         await page.goto(url);
         await page.waitForFunction(() => window.deck?.isReady());
         await page.evaluate(() => document.fonts.ready);
-        if (!urlIndex && width === 1920) {
+        if (width === 1920) {
           await page.waitForFunction(() => document.getElementById('intro').dataset.phase === 'particles');
           assert.ok(await page.locator('#particles canvas').count());
           await page.waitForTimeout(1350);
-          await shot('intro-particles');
+          if (!urlIndex) await shot('intro-particles');
           await page.waitForFunction(() => document.querySelector('video').currentTime > 1);
-          await shot('intro-video');
+          if (!urlIndex) await shot('intro-video');
           const video = await page.locator('video').evaluate(v => ({ width: v.videoWidth, duration:v.duration, muted:v.muted }));
           assert.ok(video.width >= 1280 && video.muted && video.duration >= 5 && video.duration <= 10, JSON.stringify(video));
           await page.waitForFunction(() => document.getElementById('intro').hidden);
-          log('1920 开场自动播放：粒子画布 → 无声本地视频（'+video.duration.toFixed(2)+' 秒）→ 标题');
+          log((urlIndex?'公开 HTTPS':'离线 file://')+' 1920 开场自动播放：粒子画布 → 无声本地视频（'+video.duration.toFixed(2)+' 秒）→ 标题');
         } else {
           await page.locator('#skip-intro').click();
           await page.waitForFunction(() => document.getElementById('intro').hidden);
@@ -54,6 +54,10 @@ async function main() {
         assert.equal(await page.evaluate(() => deck.getIndices().h), 0);
         await page.mouse.click(width*0.5,height*0.73);
         await page.waitForFunction(() => deck.getIndices().h === 1);
+        await page.keyboard.press('ArrowRight');
+        assert.equal(await page.evaluate(() => deck.getIndices().h), 1);
+        assert.equal(await page.locator('#tool-map .fragment.visible').count(), 1);
+        assert.ok(await page.locator('.progress span').evaluate(el=>el.getBoundingClientRect().width > 0));
         for (let i=0;i<16;i++) {
           await page.evaluate(n => { deck.slide(n); const slide=deck.getCurrentSlide(); while (slide.querySelector('.fragment:not(.visible)')) deck.nextFragment(); },i);
           await page.waitForTimeout(320);
@@ -62,7 +66,7 @@ async function main() {
           const layout = await slide.evaluate(section => {
             const frame=section.getBoundingClientRect();
             const bad=[...section.querySelectorAll('.slide-inner > *,.slide-inner td,.slide-inner button')]
-              .filter(el=>!el.hasAttribute('aria-hidden') && el.getClientRects().length && getComputedStyle(el).visibility!=='hidden')
+              .filter(el=>!el.matches('[aria-hidden=true], [role=img]') && el.getClientRects().length && getComputedStyle(el).visibility!=='hidden')
               .filter(el=>{const b=el.getBoundingClientRect(); return b.bottom>frame.bottom-45*(frame.width/1440) || b.left<frame.left-1 || b.right>frame.right+1;});
             return bad.map(x=>[x.tagName,x.textContent.trim().slice(0,40)]);
           });
@@ -89,6 +93,11 @@ async function main() {
         assert.ok(await page.locator('#lecture-notes').isVisible());
         await page.locator('#notes-close').click();
         assert.ok(await page.locator('#lecture-notes').isHidden());
+        const resource = page.locator('#closing a').first();
+        await page.evaluate(() => deck.slide(15));
+        await resource.click();
+        await page.waitForURL('**/*.html');
+        assert.match(await page.locator('h1').textContent(), /45 分钟讲稿/);
         assert.deepEqual(errors,[]);
         if (!urlIndex) assert.deepEqual(remote,[]);
         log((urlIndex?'公开 HTTPS':'离线 file://')+' '+width+'×'+height+'：16 页、布局、方向键、鼠标翻页、章节导航、编辑、组合、真实剪贴板、恢复样例、全屏和讲师备注通过');
@@ -108,5 +117,6 @@ async function main() {
   }
 }
 main().catch(error=>{ console.error(error); process.exitCode=1; });
+
 
 

@@ -139,6 +139,7 @@ function slideEntered(event) {
   const slide = event.currentSlide;
   const title = slide.querySelector('h2');
   if (inputMode === 'pointer' && !reduced.matches && title) {
+    anime.animate(slide.querySelector('.slide-inner'), { opacity:[0.82,1], duration:210, ease:easing, composition:'replace' });
     anime.animate(title, { opacity:[0.62,1], y:[9,0], duration:240, ease:easing, composition:'replace' });
   }
   if (byId('lecture-notes').open) updateNotes();
@@ -251,5 +252,6 @@ byId('copy-prompt').addEventListener('click', async () => {
   status.textContent = copied ? '已复制' : '已选中，请按 Ctrl+C';
 });
 composePrompt();
+
 
 
