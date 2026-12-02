@@ -8,6 +8,6 @@
 - [依赖及设计资源](docs/来源与依赖.md) · [视频和图片许可](docs/视频来源与许可.md)
 - [实际浏览器验收](docs/动效与浏览器验收.md)
 
-[下载完整离线 ZIP](https://github.com/yangsongbaofu-dot/lijing-ai-classroom-remake/releases/download/v1.0.0/lijing-ai-classroom-offline.zip)`n`n第 9 页练习在页面内组合虚构案例提示词，支持复制与恢复样例。第 14 页可打开两组实操产物和记录。
+[下载完整离线 ZIP](https://github.com/yangsongbaofu-dot/lijing-ai-classroom-remake/releases/download/v1.0.0/lijing-ai-classroom-offline.zip)
 
-
+第 9 页练习在页面内组合虚构案例提示词，支持复制与恢复样例。第 14 页可打开两组实操产物和记录。
