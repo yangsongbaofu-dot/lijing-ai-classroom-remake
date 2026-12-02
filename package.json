@@ -1,0 +1,25 @@
+{
+  "name": "lijing-ai-classroom-remake",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@tsparticles/engine": "3.9.1",
+    "@tsparticles/slim": "3.9.1",
+    "animejs": "4.2.2",
+    "reveal.js": "5.2.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  }
+}

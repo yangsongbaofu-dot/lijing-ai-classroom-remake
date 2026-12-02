@@ -1,0 +1,5 @@
+node_modules/
+authoring/
+qa/screenshots/
+qa/browser-results.json
+*.zip

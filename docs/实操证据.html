@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>实操证据</title><style>body{max-width:1060px;margin:3rem auto;padding:0 1.35rem;background:#f5f3e8;color:#102921;font:18px/1.75 "Microsoft YaHei","PingFang SC",system-ui}h1,h2,h3{line-height:1.3}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #8faa9b;padding:.55rem;text-align:left}a{color:#176248;text-underline-offset:.18em}pre{overflow:auto}code{overflow-wrap:anywhere}nav{border-bottom:1px solid #a3b8ac;margin-bottom:2rem;padding-bottom:.6rem}header{overflow-x:auto}</style><nav aria-label="课件"><a href="../index.html">← 返回课件</a></nav><main><h1>第三部分实操证据</h1>
+<p>核实日期为 2026 年 12 月 2 日（北京时间）。所有输入都来自虚构课堂案例。真实执行结果为本机 OpenAI Codex CLI 0.154.0 通过已配置的云端模型完成。</p>
+<h2>GitHub Skill 来源与调用方法</h2>
+<p>课堂使用 Anthropic 官方 <code>anthropics/skills</code> 仓库的 <code>skills/xlsx</code>，固定提交为 <code>6e83444ffacecd38b93d1be8381967de84a427f6</code>，该目录许可证为 Apache License 2.0。这个 Skill 提供创建、编辑与校验工作簿的工作方法，包括用公式计算、核对输入和重算结果。 <a href="https://github.com/anthropics/skills/tree/6e83444ffacecd38b93d1be8381967de84a427f6/skills/xlsx">固定提交下的 xlsx</a> · <a href="https://github.com/anthropics/skills/blob/6e83444ffacecd38b93d1be8381967de84a427f6/skills/xlsx/LICENSE.txt">对应许可证</a></p>
+<ol>
+<li>从固定提交下载仓库，把 <code>skills/xlsx</code> 整个目录复制到演示工作区的 <code>.agents/skills/xlsx</code>。保留 <code>SKILL.md</code>、许可证和脚本，启动前检查来源与脚本。离线课件也附带上游目录的 <a href="demo/xlsx-skill-6e83444.zip">复现用 Skill ZIP</a>，解压后复制其中的 <code>xlsx</code> 目录即可。</li>
+<li>在该工作区启动 Codex，输入 <code>$xlsx</code>，附上案例和文件要求。运行记录保留了实际读取 <code>.agents/skills/xlsx/SKILL.md</code> 的工具事件。 <a href="https://developers.openai.com/codex/skills">Codex 官方 Skills 文档</a></li>
+<li>查看产物并复核总人数、每组差异、填写规则及待确认字段。课堂只使用虚构材料，所有通知样稿均无发送动作。</li>
+</ol>
+<p>下载的上游 <code>SKILL.md</code> SHA-256 为 <code>f32b1c2b5d5d31e02964df110d6489613d9345f86830c118cfe24159d8448ce6</code>。经过摘录的工具事件及工作簿核对见 <a href="demo/run-evidence.txt">执行记录摘录</a>。</p>
+<h2>同题双跑结果</h2>
+<p>两次运行使用同一个 Codex CLI、同一个配置的云端模型及两套独立工作目录。基线未安装或调用这份上游 xlsx Skill，CLI 初始化仍读取了宿主的通用工作流指引。Skill 组在工作目录安装并显式调用定版 xlsx Skill。</p>
+<p>两轮输入都给出以下事实：2026 年 12 月 12 日（周六）09:30–10:30，丽景社区活动室，20 名长者、1 名社工、4 名志愿者，拟各带 1 组且每组 5 人。课程内容为调大字号、微信语音和识别诈骗。报名方式和联系方式均待确认。两轮都要求生成工作簿、内部方案和大字报通知样稿。</p>
+<table>
+<thead>
+<tr>
+<th>核对项</th>
+<th>基线结果</th>
+<th>xlsx Skill 组结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>交付物</td>
+<td><a href="demo/baseline/training.xlsx">工作簿</a> · <a href="demo/baseline/plan.html">执行方案</a> · <a href="demo/baseline/notice.html">通知样稿</a></td>
+<td><a href="demo/skilled/training.xlsx">工作簿</a> · <a href="demo/skilled/plan.html">执行方案</a> · <a href="demo/skilled/notice.html">通知样稿</a></td>
+</tr>
+<tr>
+<td>工作簿结构</td>
+<td>一张工作表，安排培训与核对人数</td>
+<td>两张工作表「培训流程」「人数核对」，以浅黄色提示填写位置</td>
+</tr>
+<tr>
+<td>人数公式</td>
+<td>7 条公式，逐组显示相符或差异，汇总检查总数</td>
+<td>7 条公式，逐组核对，并在汇总处提示是否有某组需复核</td>
+</tr>
+<tr>
+<td>四组填 5、5、5、5</td>
+<td>总数 20，显示「相符」</td>
+<td>总数 20，显示「各组一致」</td>
+</tr>
+<tr>
+<td>四组填 4、5、5、6</td>
+<td>总数 20，汇总显示「相符」</td>
+<td>总数 20，汇总显示「有组需复核」</td>
+</tr>
+<tr>
+<td>只确认第一组为 0</td>
+<td>第一组提示少 5 人，汇总等四组填齐</td>
+<td>第一组提示有差异，已录入合计为 0，核对状态仍待确认</td>
+</tr>
+<tr>
+<td>重算与回读</td>
+<td>用独立测试副本在 LibreOffice 中验证</td>
+<td>实跑用上游 <code>recalc.py</code> 重算后回读，7 条公式、0 个错误。另用独立测试副本验证</td>
+</tr>
+</tbody>
+</table>
+<p>Skill 组第一次运行上游脚本遇到 Windows 的 <code>AF_UNIX</code> 兼容问题。它在进程内关闭 Unix 兼容层后，继续用原有脚本调用本机 LibreOffice，得到成功结果，未改写上游文件。这次对照用于讲解工作方法怎样改变可核对性。不同模型、任务或多次试验可能得出不同产物。</p>
+<h2>WorkBuddy 与 DeepSeek Harness 核实</h2>
+<ul>
+<li><strong>腾讯 WorkBuddy。</strong> 官方桌面文档给出的入口为「专家·技能·连接器 → 技能 → 添加技能 → 上传技能」，上传本地技能包后在「已安装」确认启用，可在对话调用。官方另外列出内置 XLSX。课堂演示的 Anthropic xlsx 来源与内置 XLSX 属两份独立证据。本机 WorkBuddy 安装附带的 CodeBuddy CLI 2.176.0 返回 <code>Authentication required</code>，因此 CLI 路径未执行案例。 <a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market">技能导入文档</a> · <a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/WorkBuddy-Zero-Cost-Skill-Top-10/Office-Document-Suite">办公文档四件套</a></li>
+<li><strong>DeepSeek Harness（DSH）。</strong> 官方文档的默认目录包含工作区 <code>.agents/skills</code>，在该目录可放置 <code>xlsx/SKILL.md</code>，在支持 Skill 工具的会话里可用 <code>/xlsx</code> 显式调用。官方桌面安装随附的本机 DSH CLI 0.2.2-rc.5 启动正常，<code>headless</code> 的 DeepSeek 官方 API 路由返回 <code>MISSING_CREDENTIAL</code>，改用 DeepSeek 账号路由返回 <code>ACCOUNT_SIGN_IN_REQUIRED</code>。本次 xlsx 产物来自上文记录的 Codex 运行。 <a href="https://www.deepseek.com/zh/harness/">DSH 公开预览</a> · <a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.zh.md">目录扫描</a> · <a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/tool-skill/README.zh.md">会话调用</a></li>
+</ul></main></html>

@@ -1,0 +1,39 @@
+丽景社区 AI 实战公开课 · Codex CLI 实跑证据摘录
+2026-12-02 北京时间 · Codex CLI 0.154.0 · 模型配置 gpt-6.2-sol（云端）
+此文件记录从原始工具日志中提取的关键事件，省略机器路径、会话标识及运行时噪声。
+
+基线工作区 · 产物核查
+事件 item_9，返回码 0
+Verification passed
+
+Skill 工作区 · 读取实际工作区的上游 Skill
+事件 item_2，返回码 0
+Get-Content -Encoding UTF8 -LiteralPath .agents/skills/xlsx/SKILL.md
+
+Skill 工作区 · 上游 recalc.py 通过 LibreOffice 重算
+事件 item_14，返回码 0
+{
+  "status": "success",
+  "total_errors": 0,
+  "error_summary": {},
+  "total_formulas": 7
+}
+
+Skill 工作区 · 独立回读产物
+事件 item_16，返回码 0
+PASS: 3 files, 2 worksheets, 7 formulas, planned total 20, attendance unset, date and text checked
+
+LibreOffice 独立重新计算测试副本 · 计划 20 人
+                              基线 C19 / D19         xlsx Skill C9 / D9
+四组均空                      留空 / 待确认           留空 / 待确认
+第一组确认 0，其他组均空      留空 / 待确认           0 / 待确认
+5、5、5、5                    20 / 相符              20 / 各组一致
+4、5、5、6                    20 / 相符              20 / 有组需复核
+
+交付文件 SHA-256
+BE20658F097F7A1F9173164F0D9A864E51B490EF15ABD7953370DD61ED5D6733  baseline/training.xlsx
+B13A9B45146630295CC49C22182CCD1CE09F51AA6E18286FBA18F14C4A477893  baseline/plan.md
+658D0814DDBBFB7FC9F64BCE5CDAEECF3F11EB579ACC69223896C02B063A254B  baseline/notice.md
+A355F513B2948A5AC7E4ACEC887F0D529450789308853B1F474C55E0598CD805  skilled/training.xlsx
+2F6B329370A823555AD6FB64E7357C53F0BC061B5D9310AD717D646D643B7273  skilled/plan.md
+D385011E7E0270CDD46AD3D99B9900661ACFA3906961D1AA80DF74552997F216  skilled/notice.md

@@ -1,0 +1,146 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>设计查询</title><style>body{max-width:1060px;margin:3rem auto;padding:0 1.35rem;background:#f5f3e8;color:#102921;font:18px/1.75 "Microsoft YaHei","PingFang SC",system-ui}h1,h2,h3{line-height:1.3}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #8faa9b;padding:.55rem;text-align:left}a{color:#176248;text-underline-offset:.18em}pre{overflow:auto}code{overflow-wrap:anywhere}nav{border-bottom:1px solid #a3b8ac;margin-bottom:2rem;padding-bottom:.6rem}header{overflow-x:auto}</style><nav aria-label="课件"><a href="../index.html">← 返回课件</a></nav><main><h2>Design System: Lijing AI Classroom</h2>
+<h3>Design Dials</h3>
+<ul>
+<li><strong>Variance:</strong> 8/10 — Bold / Asymmetric</li>
+<li><strong>Motion:</strong> 6/10 — Standard</li>
+<li><strong>Density:</strong> 4/10 — Standard</li>
+</ul>
+<h3>Pattern</h3>
+<ul>
+<li><strong>Name:</strong> Hero + Features + CTA</li>
+<li><strong>Conversion Focus:</strong> Deep CTA placement. For CTA label text, verify at least 4.5:1 against the button fill; use 7:1 only when the product explicitly targets AAA normal-text contrast. Keep focus and component boundaries independently visible. Disable hero parallax under reduced motion and render its static final state.</li>
+<li><strong>CTA Placement:</strong> Hero (sticky) + Bottom</li>
+<li><strong>Color Strategy:</strong> Hero: Brand primary or vibrant. Features: Card bg #FAFAFA. CTA: Contrasting accent color</li>
+<li><strong>Sections:</strong> Hero with headline/image &gt; Value prop &gt; Key features (3-5) &gt; CTA section &gt; Footer</li>
+</ul>
+<h3>Style</h3>
+<ul>
+<li><strong>Name:</strong> Brutalism</li>
+<li><strong>Mode Support:</strong> Light supported | Dark supported</li>
+<li><strong>Keywords:</strong> Raw, unpolished, stark, high contrast, plain text, default fonts, visible borders, asymmetric, anti-design</li>
+<li><strong>Best For:</strong> Design portfolios, artistic projects, counter-culture brands, editorial/media sites, tech blogs</li>
+<li><strong>Performance:</strong> cost:low|drivers:none | <strong>Accessibility:</strong> risk:low|requires:contrast-text-4.5,keyboard,visible-focus,reduced-motion</li>
+</ul>
+<h3>Colors</h3>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Hex</th>
+<th>CSS Variable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary</td>
+<td><code>#0D9488</code></td>
+<td><code>--color-primary</code></td>
+</tr>
+<tr>
+<td>On Primary</td>
+<td><code>#000000</code></td>
+<td><code>--color-on-primary</code></td>
+</tr>
+<tr>
+<td>Secondary</td>
+<td><code>#2DD4BF</code></td>
+<td><code>--color-secondary</code></td>
+</tr>
+<tr>
+<td>On Secondary</td>
+<td><code>#0F172A</code></td>
+<td><code>--color-on-secondary</code></td>
+</tr>
+<tr>
+<td>Accent/CTA</td>
+<td><code>#D97706</code></td>
+<td><code>--color-accent</code></td>
+</tr>
+<tr>
+<td>On Accent/CTA</td>
+<td><code>#000000</code></td>
+<td><code>--color-on-accent</code></td>
+</tr>
+<tr>
+<td>Background</td>
+<td><code>#F0FDFA</code></td>
+<td><code>--color-background</code></td>
+</tr>
+<tr>
+<td>Foreground</td>
+<td><code>#134E4A</code></td>
+<td><code>--color-foreground</code></td>
+</tr>
+<tr>
+<td>Card</td>
+<td><code>#FFFFFF</code></td>
+<td><code>--color-card</code></td>
+</tr>
+<tr>
+<td>Card Foreground</td>
+<td><code>#134E4A</code></td>
+<td><code>--color-card-foreground</code></td>
+</tr>
+<tr>
+<td>Muted</td>
+<td><code>#E8F1F4</code></td>
+<td><code>--color-muted</code></td>
+</tr>
+<tr>
+<td>Muted Foreground</td>
+<td><code>#475569</code></td>
+<td><code>--color-muted-foreground</code></td>
+</tr>
+<tr>
+<td>Border</td>
+<td><code>#5EEAD4</code></td>
+<td><code>--color-border</code></td>
+</tr>
+<tr>
+<td>Destructive</td>
+<td><code>#DC2626</code></td>
+<td><code>--color-destructive</code></td>
+</tr>
+<tr>
+<td>On Destructive</td>
+<td><code>#FFFFFF</code></td>
+<td><code>--color-on-destructive</code></td>
+</tr>
+<tr>
+<td>Ring</td>
+<td><code>#0D9488</code></td>
+<td><code>--color-ring</code></td>
+</tr>
+</tbody>
+</table>
+<p><em>Notes: Education teal + course amber + grade green</em></p>
+<h3>Typography</h3>
+<ul>
+<li><strong>Heading:</strong> Outfit</li>
+<li><strong>Body:</strong> Work Sans</li>
+<li><strong>Mood:</strong> geometric, modern, clean, balanced, contemporary, versatile</li>
+<li><strong>Best For:</strong> General purpose, portfolios, agencies, modern brands, landing pages</li>
+<li><strong>Google Fonts:</strong> https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;family=Work+Sans:wght@300;400;500;600;700&amp;display=swap</li>
+<li><strong>CSS Import:</strong></li>
+</ul>
+<pre><code class="language-css">@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;family=Work+Sans:wght@300;400;500;600;700&amp;display=swap');
+</code></pre>
+<h3>Key Effects</h3>
+<p>No smooth transitions (instant), sharp corners (0px), bold typography (700+), visible grid, large blocks</p>
+<h3>Motion</h3>
+<p><strong>Stagger List</strong> (Standard) — Trigger: load or scroll | Duration: 300-450ms | Easing: <code>back.out(1.4)</code></p>
+<pre><code class="language-js">gsap.from('.grid-item', { opacity: 0, scale: 0.92, y: 16, duration: 0.4, stagger: { each: 0.06, from: 'start', grid: 'auto' }, ease: 'back.out(1.4)' });
+</code></pre>
+<p><em>Framework notes: grid: 'auto' lets GSAP infer rows/columns from a CSS grid layout for a natural wave stagger; Use matchMedia('(prefers-reduced-motion: reduce)') to skip non-essential motion and render the final state immediately</em>
+- ✅ Combine with from: 'center' for a bento-grid layout to draw the eye inward first
+- ❌ Don't use back.out on dense data tables; the overshoot reads as sloppy on informational UI</p>
+<h3>Pre-Delivery Checklist</h3>
+<ul>
+<li>[ ] No emojis as icons (use SVG: Heroicons/Lucide)</li>
+<li>[ ] cursor-pointer on all clickable elements</li>
+<li>[ ] Hover states with smooth transitions (150-300ms)</li>
+<li>[ ] Light mode: text contrast 4.5:1 minimum</li>
+<li>[ ] Focus states visible for keyboard nav</li>
+<li>[ ] prefers-reduced-motion respected</li>
+<li>[ ] Responsive: 375px, 768px, 1024px, 1440px</li>
+</ul></main></html>
